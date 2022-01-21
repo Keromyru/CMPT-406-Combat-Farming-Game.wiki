@@ -10,7 +10,9 @@ This will create a `id_rsa` and `id_rsa.pub` files
 * The public key, `id_rsa.pub` needs to be pasted into github; this is done by going into your github profile, then SSH and GHG keys in the sidebar, then hit the add new SSH key, you can add a title and then paste the contents of the `is_rsa` key into it.
 
 ## Using Github for the first time 
-If you have setup git for the first time you may need to "tell git" who you are and how for it to handle `pull` and `push` commands. It looks like: <a href="https://imgbb.com/"><img src="https://i.ibb.co/7YRNH26/setting-up-git-things.png" alt="setting-up-git-things" border="0"></a>
+If you have setup git for the first time you may need to "tell git" who you are and how for it to handle `pull` and `push` commands. It looks like:
+
+<a href="https://imgbb.com/"><img src="https://i.ibb.co/7YRNH26/setting-up-git-things.png" alt="setting-up-git-things" border="0"></a>
 
 Note this needs to match whatever it is in github.
 It may also ask you how to handle pull/push, and offers suggestions with their commands, and I typically set it to be a `merge` (which I think git suggests when this comes up). This way when doing a `git pull` or something like `git pull origin develop` will automatically try to merge it into your branch. Same with `git push` or `git push origin remote-branch-name` will merge your current branches changes into another. It should look like:
@@ -19,6 +21,7 @@ It may also ask you how to handle pull/push, and offers suggestions with their c
 
 ### Cloning the repo 
 Cloning can't be done via HTTPS and SSH is the easiest way when in the repo, looking at the Code tab you can click the Code button and see the repo identifier under clone -> SSH (different repo in the image obvs):
+
 <a href="https://ibb.co/k5WRQ0L"><img src="https://i.ibb.co/DzSx5kB/main-view-with-cloning.png" alt="main-view-with-cloning" border="0"></a>
 
 ## Our Development Workflow using Git
