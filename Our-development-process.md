@@ -30,11 +30,41 @@ Once you start working, I recommend trying to do things in workable committable 
     3a. If there is a file you do not want to add to the commit, you can do a `git restore fileandpath-name-to-be-restored` and it will remove your changes from that file. This sometimes happen with IDE's adding in random nonsense or new files that do not need to be there (and probably should be in the `.gitignore` file.
     3b. It is important to note that, you do not want to leave files that have been changes in the staging area (these appear red when doing a git status), either it should be committed or restored. Especially if you are going to be moving onto a new branch for a new feature/bug/etc. 
   4. Once you have files added/restored and ready for commit, do either `git commit` which will bring up vi or nano (depends on environment and settings) to type in a commit but I GREATLY prefer `git commit -m "helpful message like, I worked on adding in the enemy turnip animations, this has no been hooked up to the animator controller so some variables may need to be tweaked in the blend tree as needed"`.
-  5. Before pushing your changes do a `git pull origin develop` to merge any new changes from the develop branch (which could have been updated with new changes) and ensure your changes still function correctly and no conflicts happen. However if conflicts to happen well this next section should help. 
+  5. Before pushing your changes do a `git pull origin develop` to merge any new changes from the develop branch (which could have been updated with new changes) and ensure your changes still function correctly and no conflicts happen. However if conflicts to happen well this next section should help: 
 
 ### Handling conflicts when they happen, despite our best efforts
 First things first, when your `git pull origin develop` has conflicts it will say which files are in conflict. While IDE's are based on personal preference but I like VScode because of the multitude of extensions and the interface for dealing with git commit conflicts, this is how a conflict looks in vscode:
  
 <a href="https://ibb.co/0Z66Nyz"><img src="https://i.ibb.co/jGQQKkj/conflicts-in-vscode.png" alt="conflicts-in-vscode" border="0"></a>
 
+  Note that these changes can be also viewed side-by-side to get a better picture of what has changed _where_. 
+
   There are options to above each conflict, `HEAD` is whatever has been changed on your branch and the bottom change usually labelled incoming change is from wherever you are merging the changes from (note this normally happens updating your in progress/WIP branch with changes from others merged onto the Develop branch). When looking at a `.code` files typically if multiple people are adding to it you will likely keep both changes, and ensure it still functions, syntax still looks correct, etc., some other files it is trickier, like prefabs.
+
+There is a file under the folder `.vscode` that hides most file types when working with unity: 
+
+<a href="https://imgbb.com/"><img src="https://i.ibb.co/N3f8kdc/image.png" alt="image" border="0"></a>
+
+The `settings.json` file has boolean values that tell it to hide certain file types so when navigating through the files and folders in vscode we aren't swamped with `.unity` `.meta` and `.prefab` files; however in the case of dealing with a conflict, we need to see those files (and honestly I never want to try to handle a merge conflict in nano or vi). To change what vscode hides you can edit the file, I prefer `nano`; to do this do a `nano settings.json` or use whatever text editor of your choice.
+
+<a href="https://ibb.co/Jxb83cc"><img src="https://i.ibb.co/B47vnff/image.png" alt="image" border="0"></a>
+
+Everything here is hidden, we can `.prefab` to `true` and it will allow it to be visible in vscode. Note that as far as I can tell `.prefab` files are similar to YAML files, I don't have a good example of a conflict in a prefab but when it happens we can update it here. 
+
+* Once the conflict appears resolved, we need to do a `git status` we usually have to add in the files we want to change. Add in all the files that were in conflict.
+  * NOTE at this point you should `git restore .vscode/settings.json` if you edited it to see one of Unity's file types. 
+* Once the files have been added we need to commit the changes. You can do either `git commit` and vi during merge conflicts like this will automatically set the commit message to be something along the lines of merged branch name, etc. (note `:wq` in vi will save the commit message and close itself) or you can do a specific message like `git commit -m "merged develop and fixed conflicts  in -named files here with their changes-". Now back on track!
+
+### Pushing changes and Pull Requests
+
+Once you have everything committed, merged in develop and fixed in any conflicts, it is time to push. 
+* Pushing is easy if you created the branch in github first, and `fetch`ed the branch. A simple `git push` (or the more verbose `git push origin branch-name`) will push up the changes to the correct branch in github.
+  * If you created a branch locally, likely no remote tracking and want to push it to a branch in the repo, you can do a `git branch --set-upstream local_branch_name origin/whichever-branch-you-want-to-connect`, this sets up your local branch to push/pull from that specific branch in the repo, it feels a tad clunky but has its uses. After the upstream is set you can do a `git push`.
+  * Or you can `git push --set-upstream origin the-same-branch-name-locally` note it is important to have the branch name match what you have locally, if not whacky things can happen (though nothing terrible).
+
+## Pull requests!~
+
+
+
+## How to stop the bad bad conflicts from ever happening
+
