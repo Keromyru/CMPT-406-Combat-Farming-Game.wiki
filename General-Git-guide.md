@@ -10,7 +10,7 @@ This will create a `id_rsa` and `id_rsa.pub` files
 * The public key, `id_rsa.pub` needs to be pasted into github; this is done by going into your github profile, then SSH and GHG keys in the sidebar, then hit the add new SSH key, you can add a title and then paste the contents of the `is_rsa` key into it.
 
 ## Using Github for the first time 
-If you have setup git for the first time you may need to "tell git" who you are and how for it to handle `pull` and `push` commands. It looks like:
+If you have setup git for the first time you may need to tell git who you are and how for it to handle `pull` and `push` commands. It looks like:
 
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/7YRNH26/setting-up-git-things.png" alt="setting-up-git-things" border="0"></a>
 
@@ -24,7 +24,7 @@ Cloning can't be done via HTTPS and SSH is the easiest way when in the repo, loo
 
 <a href="https://ibb.co/k5WRQ0L"><img src="https://i.ibb.co/DzSx5kB/main-view-with-cloning.png" alt="main-view-with-cloning" border="0"></a>
 
-## Our Development Workflow using Git
+## The Branch bois
 Two main, protected branches are currently in the repository; `master` and `develop`.
 * `develop` will be our primary branch during the development cycle.  
 * `master` will be used to have the most recent, stable builds of the game. This will likely be just for the tech lead to worry about.
@@ -37,9 +37,20 @@ When you want to create a new branch, you can do it through Github
 
   * There are options to above each conflict, `HEAD` is whatever has been changed on your branch and the bottom change usually labelled incoming change is from wherever you are merging the changes from (note this normally happens updating your in progress/WIP branch with changes from others merged onto the Develop branch). When looking at a `.code` files typically if multiple people are adding to it you will likely keep both changes, and ensure it still functions, syntax still looks correct, etc., some other files it is trickier (like scene files and prefabs) but we can tackle that if (and likely when) it happens.
 
-## Tips, tricks and QOLs
+## Tips, tricks and QoLs
 * `git diff` is an amazing command to use _before_ adding files for a commit; it shows the difference in each file which is good for code files so you can see what you've changed and if there is anything that should or shouldn't be in the file. Less useful for other non-code assets but in some situations can be!
 * `git stash` is a useful command to stash changes you aren't ready to commit but you want to swap to a different branch; I use this when reviewing pull requests a lot. This essentially holds onto your changes as a WIP on whichever branch you stash, not commits needed!
   * `git stash list` shows the stash and each is labeled with a `stash@{0}` zero being the index in the stash and some detail on which branch it is associated with. 
   *  `git stash apply` applies the most recent stash (so `stash@{0}`).
   *  `git stash apply stash@{3}` applies the fourth indexed stash (can be any index that exists).
+  *  `git stash pop stash@{stash-index}` applies then deletes that stash from the list.
+  *  `git stash clear` removes all stashes in the list.
+  *  `git stash drop stash@{stash-index}` removes the stash at the specified index.
+* Creating branches locally (creating branches in the repo are in the process guide) can be done several ways, and I usually do this when I either botch my current branch for whatever reason, or want to experiment. Note that branches created locally do not have a branch associated in the remote repo.  
+* VScode extensions I highly recommend:
+
+<a href="https://ibb.co/0Z66Nyz"><img src="https://i.ibb.co/jGQQKkj/conflicts-in-vscode.png" alt="conflicts-in-vscode" border="0"></a><a href="https://imgbb.com/"><img src="https://i.ibb.co/CJDgHst/vscodeextensions.png" alt="vscodeextensions" border="0"></a>
+
+As for other IDE's anything that can better integrate with Unity is always a plus. I also like having the gitLens as you can see who wrote/changed lines of code and the commit associated with it.  
+
+More specific tips and tricks are in the Workflow & Processes guide!
