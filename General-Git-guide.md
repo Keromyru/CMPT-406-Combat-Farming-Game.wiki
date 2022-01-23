@@ -19,24 +19,6 @@ It may also ask you how to handle pull/push, and offers suggestions with their c
 
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/1rG4qDz/how-should-git-pull-work.png" alt="how-should-git-pull-work" border="0"></a>
 
-### Cloning the repo 
-Cloning can't be done via HTTPS and SSH is the easiest way when in the repo, looking at the Code tab you can click the Code button and see the repo identifier under clone -> SSH (different repo in the image obvs):
-
-<a href="https://ibb.co/k5WRQ0L"><img src="https://i.ibb.co/DzSx5kB/main-view-with-cloning.png" alt="main-view-with-cloning" border="0"></a>
-
-## The Branch bois
-Two main, protected branches are currently in the repository; `master` and `develop`.
-* `develop` will be our primary branch during the development cycle.  
-* `master` will be used to have the most recent, stable builds of the game. This will likely be just for the tech lead to worry about.
-When you want to create a new branch, you can do it through Github 
-
-## Handling conflicts when they happen, despite our best efforts
-* IDE's are based on personal preference but I like VScode because of the multitude of plugins and the interface for dealing with git commit conflicts, this is how it looks in vscode:
- 
-<a href="https://ibb.co/0Z66Nyz"><img src="https://i.ibb.co/jGQQKkj/conflicts-in-vscode.png" alt="conflicts-in-vscode" border="0"></a>
-
-  * There are options to above each conflict, `HEAD` is whatever has been changed on your branch and the bottom change usually labelled incoming change is from wherever you are merging the changes from (note this normally happens updating your in progress/WIP branch with changes from others merged onto the Develop branch). When looking at a `.code` files typically if multiple people are adding to it you will likely keep both changes, and ensure it still functions, syntax still looks correct, etc., some other files it is trickier (like scene files and prefabs) but we can tackle that if (and likely when) it happens.
-
 ## Tips, tricks and QoLs
 * `git diff` is an amazing command to use _before_ adding files for a commit; it shows the difference in each file which is good for code files so you can see what you've changed and if there is anything that should or shouldn't be in the file. Less useful for other non-code assets but in some situations can be!
 * `git stash` is a useful command to stash changes you aren't ready to commit but you want to swap to a different branch; I use this when reviewing pull requests a lot. This essentially holds onto your changes as a WIP on whichever branch you stash, not commits needed!
@@ -46,7 +28,12 @@ When you want to create a new branch, you can do it through Github
   *  `git stash pop stash@{stash-index}` applies then deletes that stash from the list.
   *  `git stash clear` removes all stashes in the list.
   *  `git stash drop stash@{stash-index}` removes the stash at the specified index.
-* Creating branches locally (creating branches in the repo are in the process guide) can be done several ways, and I usually do this when I either botch my current branch for whatever reason, or want to experiment. Note that branches created locally do not have a branch associated in the remote repo.  
+* Creating branches locally (creating branches in the repo are in the process guide) can be done several ways, and I usually do this when I either botch my current branch for whatever reason, or want to experiment. Note that branches created locally do not have a branch associated in the remote repo. 
+  * `git branch a-branch-name` makes a new branch from whichever branch you currently have checked out, with the new provided name; will either be master or if you want to branch off some work you’ve done that isn’t merged into master you can branch off that branch instead.
+  * `git branch` lists all local branches.
+  * `git checkout feature-enemy-animations` checkouts out the branch `feature-enemy-animations` and lets you make changes to that branch.
+  * `git checkout -b a-new-branch-name-here` creates and checkouts the new branch called `a-new-branch-name-here`. 
+ 
 * VScode extensions I highly recommend:
 
 <a href="https://ibb.co/0Z66Nyz"><img src="https://i.ibb.co/jGQQKkj/conflicts-in-vscode.png" alt="conflicts-in-vscode" border="0"></a><a href="https://imgbb.com/"><img src="https://i.ibb.co/CJDgHst/vscodeextensions.png" alt="vscodeextensions" border="0"></a>
