@@ -33,7 +33,7 @@ It may also ask you how to handle pull/push, and offers suggestions with their c
   * `git branch` lists all local branches.
   * `git checkout feature-enemy-animations` checkouts out the branch `feature-enemy-animations` and lets you make changes to that branch.
   * `git checkout -b a-new-branch-name-here` creates and checkouts the new branch called `a-new-branch-name-here`. 
- 
+* When creating new files and folders, or moving files and folders do that in the Unity Editor's file structure, this way Unity can help ensure links to other components and meta files are updated correctly.
 * VScode extensions I highly recommend:
 
 <a href="https://ibb.co/0Z66Nyz"><img src="https://i.ibb.co/jGQQKkj/conflicts-in-vscode.png" alt="conflicts-in-vscode" border="0"></a><a href="https://imgbb.com/"><img src="https://i.ibb.co/CJDgHst/vscodeextensions.png" alt="vscodeextensions" border="0"></a>
