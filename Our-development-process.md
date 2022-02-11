@@ -21,7 +21,7 @@ When working on an issue, try to name it something concise but specific somethin
 
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/b3jD9PZ/image.png" alt="image" border="0"></a>
 
-(NOTE FOR TK/JOSH, if we use jira I think we can have ticket numbers and use those in the branch names/commits if we want).
+----EDIT: Now what we have Jira to help link branches with tickets, where application, please but `EXO-<ticket number>` ticket number being whatever ticket in Jira your branch links too. 
 
 After clicking the button under the text field it will create the branch from develop (note: you will have to ensure you choose to branch from develop instead of master, but if you accidentally do branch from master you can always merge develop into your newly created branch). To be able to start local development on this new branch you'll have to go to your terminal of choice and use this command:
 `git fetch origin enemy-turnip-animations && git checkout enemy-turnip-animations`. This command fetches the reference of that branch from origin, our repository and creates a local version for you. The `&&` means another command after the first completes and will checkout the newly created branch. Also note that any changes locally _will not appear_ in the github repository until they are committed and then `push`ed up to the repo. Also note that if you accidentally botched something, or want to completely start over (without using `git revert` or _can't_ use `git revert`) you can do so without worrying anything mucked up has made it into the repo. 
