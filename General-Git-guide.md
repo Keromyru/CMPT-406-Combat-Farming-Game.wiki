@@ -4,7 +4,7 @@
 I really adore [cmder]( https://cmder.net/) which is not a bash shell but it uses cmder.exe and powershell to allow for all the bash commands to be used and function as intended AND it also has git included (it is missing `man` commands but otherwise its nice) and I think [git bash](https://www.atlassian.com/git/tutorials/git-bash#:~:text=What%20is%20Git%20Bash%3F,operating%20system%20through%20written%20commands.) is also an option. I personally prefer utilizing git in the command line because it gives a lot of info.
 
 ## Setting up SSH keys
-The command to generate the keys are: `ssh-keygen -o -a 100 -t ed25519 -f id-rsa`; it will ask for a passphrase but you can leave it blank if you so choose. Note: I found the file name (denoted by the `-f` flag) needs to be `id_rsa` for Git to recognize it as the keys it needs to use (though I did need to setup dual keys on my work laptop so if you need help with that let me know).
+The command to generate the keys are: `ssh-keygen -t rsa -C "your_email@example.com"`; it will ask for a passphrase but you can leave it blank if you so choose. Note: I found the file name (denoted by the `-f` flag) needs to be `id_rsa` for Git to recognize it as the keys it needs to use (though I did need to setup dual keys on my work laptop so if you need help with that let me know).
 This will create a `id_rsa` and `id_rsa.pub` files
 * The private key, `id_rsa` needs to be in a `.ssh` folder, typically located `C:\Users\myname\.ssh`
 * The public key, `id_rsa.pub` needs to be pasted into github; this is done by going into your github profile, then SSH and GHG keys in the sidebar, then hit the add new SSH key, you can add a title and then paste the contents of the `is_rsa` key into it.
